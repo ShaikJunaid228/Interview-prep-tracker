@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interview Preparation Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <nav class="topbar">
+        <div>
+          <p class="eyebrow">Daily Coding System</p>
+          <h1>Interview Preparation Tracker</h1>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+          <span class="theme-toggle__icon">Mode</span>
+          <span id="themeLabel">Dark mode</span>
+        </button>
+      </nav>
+
+      <header class="hero">
+        <div class="hero__content">
+          <p class="hero__tag">Track progress. Keep the streak alive. Learn with intention.</p>
+          <h2>Turn everyday prep into a visible momentum loop.</h2>
+          <p class="hero__text">
+            Log solved questions, attach notes, monitor streaks, and review topic coverage from
+            one responsive dashboard.
+          </p>
+        </div>
+        <div class="hero__glow"></div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel panel--metrics">
+          <div class="panel__header">
+            <h3>Progress Overview</h3>
+            <p>Track your goal, consistency, and topic balance.</p>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card accent-card">
+              <span class="stat-card__label">Solved Questions</span>
+              <strong id="solvedCount" class="stat-card__value">0</strong>
+              <span class="stat-card__hint">Questions saved in your tracker</span>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-card__label">Current Streak</span>
+              <strong id="streakCount" class="stat-card__value">0 days</strong>
+              <span class="stat-card__hint">Consecutive prep days</span>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-card__label">Today Activity</span>
+              <strong id="todayCount" class="stat-card__value">0</strong>
+              <span class="stat-card__hint">Questions logged today</span>
+            </article>
+          </div>
+
+          <div class="goal-card">
+            <div class="goal-card__top">
+              <div>
+                <span class="goal-card__label">Target Goal</span>
+                <h4>Stay on track with a clear milestone</h4>
+              </div>
+              <div class="goal-input">
+                <label for="goalInput">Goal</label>
+                <input id="goalInput" type="number" min="1" max="500" value="25" />
+              </div>
+            </div>
+
+            <div class="progress-meta">
+              <span id="progressText">0 of 25 completed</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar" aria-label="Preparation progress">
+              <div id="progressFill" class="progress-bar__fill"></div>
+            </div>
+          </div>
+
+          <div class="topics-card">
+            <div class="panel__header panel__header--tight">
+              <h3>Topic Coverage</h3>
+              <p>Keep your preparation balanced across subjects.</p>
+            </div>
+            <div class="topic-pills">
+              <div class="topic-pill topic-pill--html">
+                <span>HTML</span>
+                <strong id="topicCountHTML">0</strong>
+              </div>
+              <div class="topic-pill topic-pill--css">
+                <span>CSS</span>
+                <strong id="topicCountCSS">0</strong>
+              </div>
+              <div class="topic-pill topic-pill--javascript">
+                <span>JavaScript</span>
+                <strong id="topicCountJavaScript">0</strong>
+              </div>
+              <div class="topic-pill topic-pill--sql">
+                <span>SQL</span>
+                <strong id="topicCountSQL">0</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel--form">
+          <div class="panel__header">
+            <h3 id="formTitle">Add Solved Question</h3>
+            <p>Capture what you solved and what you learned.</p>
+          </div>
+
+          <form id="questionForm" class="question-form">
+            <input id="questionId" type="hidden" />
+
+            <label class="field">
+              <span>Question Title</span>
+              <input
+                id="titleInput"
+                type="text"
+                maxlength="120"
+                placeholder="Example: Explain event delegation"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Topic</span>
+              <select id="topicInput" required>
+                <option value="HTML">HTML</option>
+                <option value="CSS">CSS</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="SQL">SQL</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Description</span>
+              <textarea
+                id="descriptionInput"
+                rows="3"
+                maxlength="300"
+                placeholder="Write a short summary of the solved problem..."
+                required
+              ></textarea>
+            </label>
+
+            <label class="field">
+              <span>Notes / Explanation</span>
+              <textarea
+                id="notesInput"
+                rows="4"
+                maxlength="500"
+                placeholder="Add key insights, edge cases, or your approach..."
+              ></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button class="btn btn--primary" type="submit" id="saveButton">Save Question</button>
+              <button class="btn btn--ghost" type="button" id="cancelEditButton" hidden>
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel--list">
+          <div class="panel__header">
+            <h3>Question Library</h3>
+            <p>Search, filter, review, and update previous entries.</p>
+          </div>
+
+          <div class="controls">
+            <label class="field field--compact">
+              <span>Search</span>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Search by title, description, or notes"
+              />
+            </label>
+
+            <label class="field field--compact">
+              <span>Filter Topic</span>
+              <select id="filterInput">
+                <option value="All">All Topics</option>
+                <option value="HTML">HTML</option>
+                <option value="CSS">CSS</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="SQL">SQL</option>
+              </select>
+            </label>
+
+            <button id="exportButton" class="btn btn--secondary" type="button">Export CSV</button>
+          </div>
+
+          <div id="questionList" class="question-list" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="questionCardTemplate">
+      <article class="question-card">
+        <div class="question-card__top">
+          <div>
+            <span class="question-card__topic"></span>
+            <h4 class="question-card__title"></h4>
+          </div>
+          <span class="question-card__date"></span>
+        </div>
+        <p class="question-card__description"></p>
+        <div class="question-card__notes">
+          <h5>Notes</h5>
+          <p></p>
+        </div>
+        <div class="question-card__actions">
+          <button class="btn btn--ghost question-card__edit" type="button">Edit</button>
+          <button class="btn btn--danger question-card__delete" type="button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
